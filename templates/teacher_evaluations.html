@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teacher Evaluations | ExamGenius AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F8F7F3;color:#263B30;font-family:'DM Sans',Arial,sans-serif}
+header{background:#263B30;color:white;padding:22px 7%;display:flex;justify-content:space-between;align-items:center}
+header h2{font-family:Georgia,serif}
+header a{color:white;text-decoration:none}
+main{max-width:1050px;margin:40px auto;padding:0 20px}
+h1{font-family:Georgia,serif}
+.subtitle{color:#718875}
+.card{background:white;padding:22px;border:1px solid #E9E7DF;border-radius:13px;margin-top:18px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:14px;border-bottom:1px solid #E9E7DF}
+th{background:#F8F7F3}
+.btn{background:#55745F;color:white;padding:9px 15px;border-radius:7px;text-decoration:none;display:inline-block}
+.btn:hover{background:#263B30}
+.badge{background:#f3e9dc;color:#8b6549;padding:5px 9px;border-radius:15px;font-size:12px}
+.flash{background:#edf3ed;padding:12px;border-radius:8px}
+@media(max-width:650px){.card{overflow-x:auto}table{min-width:650px}}
+</style>
+</head>
+<body>
+
+<header>
+    <h2>ExamGenius AI</h2>
+    <a href="{{ url_for('dashboard') }}">Dashboard</a>
+</header>
+
+<main>
+    <h1>Student Evaluations</h1>
+    <p class="subtitle">Review submitted examinations and evaluate descriptive answers.</p>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p class="flash">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="card">
+        <table>
+            <thead>
+                <tr>
+                    <th>Student</th>
+                    <th>Examination</th>
+                    <th>Subject</th>
+                    <th>Pending Answers</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for item in attempts %}
+                <tr>
+                    <td>
+                        {{ item.student_name }}
+                        <br>
+                        <small>{{ item.student_email }}</small>
+                    </td>
+                    <td>{{ item.exam_name }}</td>
+                    <td>{{ item.subject }}</td>
+                    <td><span class="badge">{{ item.pending_count or 0 }} Pending</span></td>
+                    <td>
+                        <a class="btn"
+                           href="{{ url_for('teacher_evaluate', attempt_id=item.attempt_id) }}">
+                           Evaluate
+                        </a>
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="5">No submitted examinations available for evaluation.</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

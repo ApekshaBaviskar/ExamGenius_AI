@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Question Bank | ExamGenius AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F8F7F3;color:#263B30;font-family:'DM Sans',Arial,sans-serif;padding:25px}
+.container{max-width:950px;margin:auto}
+.card{background:white;padding:23px;border:1px solid #E9E7DF;border-radius:13px;margin-bottom:18px}
+h1,h2{font-family:Georgia,serif}
+.muted{color:#718875}
+.tag{display:inline-block;background:#edf3ed;color:#55745F;padding:5px 10px;border-radius:20px;font-size:12px;margin-right:6px}
+.btn{display:inline-block;background:#55745F;color:white;padding:11px 17px;border-radius:8px;text-decoration:none}
+.question{background:#F8F7F3;padding:15px;border-radius:9px;margin-top:12px}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="card">
+<h1>AI Question Bank</h1>
+<p class="muted">All questions generated from your uploaded study materials.</p>
+<a class="btn" href="{{ url_for('generate_questions_page') }}">Generate More Questions</a>
+<a class="btn" href="{{ url_for('create_exam') }}">Create Examination</a>
+</div>
+
+{% for question in questions %}
+<div class="card">
+
+<div>
+<span class="tag">{{ question.question_type }}</span>
+<span class="tag">{{ question.difficulty }}</span>
+</div>
+
+<div class="question">
+<h3>Question {{ loop.index }}</h3>
+<p>{{ question.question }}</p>
+
+{% for option in question.options|from_json %}
+<p>{{ loop.index }}. {{ option }}</p>
+{% endfor %}
+
+<p><strong>Correct Answer:</strong> {{ question.correct_answer }}</p>
+<p><strong>Explanation:</strong> {{ question.explanation }}</p>
+</div>
+
+</div>
+{% else %}
+<div class="card">
+<h3>Your question bank is empty.</h3>
+<p class="muted">Upload a PDF to generate your first questions.</p>
+</div>
+{% endfor %}
+
+</div>
+</body>
+</html>

@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Generate Questions | ExamGenius AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F8F7F3;color:#263B30;font-family:'DM Sans',Arial,sans-serif;padding:25px}
+.container{max-width:850px;margin:auto}
+.card{background:white;padding:28px;border:1px solid #E9E7DF;border-radius:14px;margin-bottom:22px}
+h1,h2{font-family:Georgia,serif}
+p{color:#718875}
+label{display:block;margin:16px 0 7px;font-weight:600}
+input,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:8px}
+button,.btn{background:#55745F;color:white;border:0;padding:12px 20px;border-radius:8px;cursor:pointer;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{background:#263B30}
+.question{background:#F8F7F3;border-radius:9px;padding:18px;margin:15px 0}
+.flash{background:#edf3ed;padding:12px;border-radius:8px}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="card">
+<h1>ExamGenius AI</h1>
+<h2>Generate Questions from PDF</h2>
+<p>Upload your study material and let Gemini AI generate examination questions.</p>
+
+{% with messages = get_flashed_messages() %}
+{% for message in messages %}
+<div class="flash">{{ message }}</div>
+{% endfor %}
+{% endwith %}
+
+<form method="POST" enctype="multipart/form-data">
+
+<label>Upload Study PDF</label>
+<input type="file" name="pdf_file" accept=".pdf" required>
+
+<label>Number of Questions</label>
+<input type="number" name="num_questions" min="1" max="30" value="10" required>
+
+<label>Question Type</label>
+<select name="question_type">
+<option value="mixed">Mixed</option>
+<option value="MCQ">MCQ</option>
+<option value="descriptive">Descriptive</option>
+</select>
+
+<label>Difficulty</label>
+<select name="difficulty">
+<option value="easy">Easy</option>
+<option value="medium" selected>Medium</option>
+<option value="hard">Hard</option>
+</select>
+
+<br><br>
+<button type="submit">Generate Questions</button>
+</form>
+</div>
+
+{% if questions %}
+<div class="card">
+<h2>Generated Questions</h2>
+
+{% for question in questions %}
+<div class="question">
+<strong>Question {{ loop.index }}</strong>
+<p>{{ question.question }}</p>
+
+{% for option in question.options %}
+<p>{{ loop.index }}. {{ option }}</p>
+{% endfor %}
+
+<p><strong>Answer:</strong> {{ question.answer }}</p>
+<p><strong>Explanation:</strong> {{ question.explanation }}</p>
+</div>
+{% endfor %}
+
+<p>Questions have been saved in your AI Question Bank.</p>
+<a class="btn" href="{{ url_for('ai_question_bank') }}">Open Question Bank</a>
+</div>
+{% endif %}
+
+<a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+
+</div>
+</body>
+</html>

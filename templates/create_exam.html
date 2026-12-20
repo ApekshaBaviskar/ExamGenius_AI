@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Examination | ExamGenius AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F8F7F3;color:#263B30;font-family:'DM Sans',Arial,sans-serif;padding:25px}
+.container{max-width:900px;margin:auto}
+.card,.question-box{background:white;padding:24px;border:1px solid #E9E7DF;border-radius:13px;margin-bottom:20px}
+h1,h2{font-family:Georgia,serif}
+label{display:block;margin:14px 0 7px;font-weight:600}
+input,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:8px}
+textarea{min-height:80px}
+button{padding:12px 18px;border:0;border-radius:8px;background:#55745F;color:white;cursor:pointer}
+.remove{background:#A17C60}
+.question-box{background:#F8F7F3}
+.flash{background:#edf3ed;padding:12px;border-radius:8px}
+.muted{color:#718875}
+.ai-item{padding:12px;border-bottom:1px solid #E9E7DF}
+.ai-item input{width:auto}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="card">
+<h1>Create New Examination</h1>
+<p class="muted">Build an examination using AI-generated and manual questions.</p>
+
+{% with messages = get_flashed_messages() %}
+{% for message in messages %}
+<div class="flash">{{ message }}</div>
+{% endfor %}
+{% endwith %}
+
+<form method="POST">
+
+<label>Examination Name</label>
+<input type="text" name="exam_name" required>
+
+<label>Subject</label>
+<input type="text" name="subject" required>
+
+<label>Description</label>
+<textarea name="description"></textarea>
+
+<label>Total Marks</label>
+<input type="number" name="total_marks" id="total_marks" min="1" required>
+
+<h2>Select AI Questions</h2>
+<p class="muted">Each selected AI question carries 1 mark.</p>
+
+{% for question in ai_questions %}
+<div class="ai-item">
+<label>
+<input type="checkbox"
+       name="ai_question_ids"
+       value="{{ question.id }}"
+       class="ai-check">
+{{ question.question }}
+</label>
+<span class="muted">{{ question.question_type }} | {{ question.difficulty }}</span>
+</div>
+{% else %}
+<p class="muted">No AI questions available. Generate questions first.</p>
+{% endfor %}
+
+<h2>Manual Descriptive Questions</h2>
+<div id="manualQuestions"></div>
+
+<button type="button" onclick="addQuestion()">+ Add Manual Question</button>
+
+<p><strong>Calculated Question Marks: <span id="calculated">0</span></strong></p>
+
+<br><br>
+<button type="submit">Create Examination</button>
+
+</form>
+</div>
+</div>
+
+<script>
+const container = document.getElementById("manualQuestions");
+
+function addQuestion(){
+    const box = document.createElement("div");
+    box.className = "question-box";
+
+    box.innerHTML = `
+        <h3>Manual Question</h3>
+        <label>Question</label>
+        <textarea name="question_text" required></textarea>
+
+        <label>Correct Answer (for teacher reference)</label>
+        <textarea name="correct_answer" required></textarea>
+
+        <label>Maximum Marks</label>
+        <input type="number" name="max_marks" min="1" value="1" required>
+
+        <br><br>
+        <button type="button" class="remove" onclick="this.parentElement.remove();calculate()">Remove</button>
+    `;
+
+    container.appendChild(box);
+
+    box.querySelector('[name="max_marks"]').addEventListener("input", calculate);
+    calculate();
+}
+
+function calculate(){
+    let total = document.querySelectorAll(".ai-check:checked").length;
+
+    document.querySelectorAll('[name="max_marks"]').forEach(input=>{
+        total += Number(input.value || 0);
+    });
+
+    document.getElementById("calculated").textContent = total;
+}
+
+document.querySelectorAll(".ai-check").forEach(input=>{
+    input.addEventListener("change", calculate);
+});
+
+document.getElementById("total_marks").addEventListener("input", calculate);
+</script>
+
+</body>
+</html>

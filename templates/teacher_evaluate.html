@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evaluate Answers | ExamGenius AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F8F7F3;color:#263B30;font-family:'DM Sans',Arial,sans-serif;padding:25px}
+.container{max-width:900px;margin:auto}
+.card{background:white;padding:25px;border:1px solid #E9E7DF;border-radius:13px;margin-bottom:20px}
+h1,h2{font-family:Georgia,serif}
+.subtitle{color:#718875}
+label{display:block;font-weight:600;margin:15px 0 7px}
+input,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;font:inherit}
+textarea{min-height:90px;resize:vertical}
+button{background:#55745F;color:white;border:0;padding:13px 22px;border-radius:8px;cursor:pointer}
+button:hover{background:#263B30}
+.flash{background:#edf3ed;padding:12px;border-radius:8px;margin-bottom:15px}
+.status{color:#55745F;font-weight:bold}
+.pending{color:#A17C60;font-weight:bold}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<div class="card">
+    <h1>Evaluate Examination</h1>
+    <h2>{{ attempt.exam_name }}</h2>
+    <p><strong>Student:</strong> {{ attempt.student_name }}</p>
+    <p><strong>Subject:</strong> {{ attempt.subject }}</p>
+    <p class="subtitle">Assign marks and provide feedback for descriptive answers.</p>
+</div>
+
+{% with messages = get_flashed_messages() %}
+    {% for message in messages %}
+        <div class="flash">{{ message }}</div>
+    {% endfor %}
+{% endwith %}
+
+<form method="POST">
+
+{% for question in questions %}
+<div class="card">
+
+    <h3>Question {{ loop.index }}</h3>
+    <p>{{ question.question_text }}</p>
+
+    <p><strong>Maximum Marks:</strong> {{ question.max_marks }}</p>
+
+    <p><strong>Student Answer:</strong></p>
+    <p>{{ question.answer_text or 'No answer submitted.' }}</p>
+
+    {% if question.question_type|lower in ['mcq','multiple choice','multiple_choice'] %}
+
+        <p class="status">
+            Automatically evaluated:
+            {{ question.awarded_marks }} / {{ question.max_marks }}
+        </p>
+
+    {% else %}
+
+        <label for="marks_{{ question.id }}">Awarded Marks</label>
+
+        <input
+            type="number"
+            id="marks_{{ question.id }}"
+            name="marks_{{ question.id }}"
+            min="0"
+            max="{{ question.max_marks }}"
+            step="0.5"
+            value="{{ question.awarded_marks if question.evaluation_status == 'evaluated' else '' }}"
+            placeholder="Enter marks">
+
+        <label for="feedback_{{ question.id }}">Teacher Feedback</label>
+
+        <textarea
+            id="feedback_{{ question.id }}"
+            name="feedback_{{ question.id }}"
+            placeholder="Write feedback for the student">{{ question.teacher_feedback or '' }}</textarea>
+
+        {% if question.evaluation_status == 'evaluated' %}
+            <p class="status">Previously evaluated</p>
+        {% else %}
+            <p class="pending">Awaiting evaluation</p>
+        {% endif %}
+
+    {% endif %}
+
+</div>
+{% endfor %}
+
+<div class="card">
+    <button type="submit">Save Marks and Feedback</button>
+    <a href="{{ url_for('teacher_evaluations') }}"
+       style="margin-left:15px;color:#55745F">Back</a>
+</div>
+
+</form>
+</div>
+</body>
+</html>

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ exam['exam_name'] }} | ExamGenius AI</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --cream: #F8F7F3;
+            --dark: #263B30;
+            --sage: #718875;
+            --green: #55745F;
+            --brown: #A17C60;
+            --border: #E9E7DF;
+            --muted: #788078;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--dark);
+            padding: 35px 20px;
+        }
+
+        .container { max-width: 900px; margin: auto; }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 26px;
+        }
+
+        .back {
+            color: var(--green);
+            font-weight: 700;
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+        .back:hover { color: var(--dark); }
+
+        .flash {
+            background: #F3E9DC;
+            border: 1px solid #E8D8C8;
+            padding: 13px 16px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .exam-head {
+            background: linear-gradient(120deg, #263B30, #55745F);
+            color: white;
+            border-radius: 18px;
+            padding: 32px;
+            margin-bottom: 28px;
+        }
+
+        .exam-head h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 31px;
+            margin-bottom: 14px;
+        }
+
+        .tags { display: flex; gap: 10px; flex-wrap: wrap; }
+
+        .tag {
+            background: rgba(255,255,255,0.16);
+            padding: 6px 13px;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+
+        h2.section {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            margin-bottom: 16px;
+        }
+
+        .question-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 24px;
+            margin-bottom: 16px;
+        }
+
+        .q-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 12px;
+        }
+
+        .q-top h3 {
+            font-size: 15px;
+            color: var(--green);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .q-text { line-height: 1.7; margin-bottom: 14px; }
+
+        .options {
+            list-style: none;
+            margin-bottom: 14px;
+        }
+
+        .options li {
+            padding: 8px 13px;
+            background: #FBFBF8;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            margin-bottom: 6px;
+            font-size: 14px;
+        }
+
+        .marks {
+            display: inline-block;
+            background: #EDF3ED;
+            color: var(--green);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12.5px;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
+        .answer {
+            background: #EDF3ED;
+            border-left: 4px solid var(--green);
+            padding: 13px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .answer b { color: var(--dark); }
+
+        button.delete-btn {
+            background: #FBEDEA;
+            color: #A24A3D;
+            padding: 8px 15px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            border: 1px solid #EFD0CA;
+            cursor: pointer;
+            font-family: 'DM Sans', sans-serif;
+            transition: 0.3s;
+            white-space: nowrap;
+        }
+
+        button.delete-btn:hover { background: #A24A3D; color: white; }
+
+        .empty {
+            background: white;
+            border: 1px dashed #C8D5C9;
+            border-radius: 14px;
+            padding: 45px 20px;
+            text-align: center;
+            color: var(--muted);
+        }
+
+        .danger-zone {
+            margin-top: 35px;
+            padding: 22px;
+            border: 1px dashed #EFD0CA;
+            border-radius: 14px;
+            background: #FEFAF9;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .danger-zone p { font-size: 13.5px; color: var(--muted); max-width: 520px; line-height: 1.6; }
+        .danger-zone strong { color: #A24A3D; display: block; margin-bottom: 3px; }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <div class="top-bar">
+        <a class="back" href="{{ url_for('view_exams') }}">← Back to Examinations</a>
+        <a class="back" href="{{ url_for('dashboard') }}">Dashboard</a>
+    </div>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <div class="flash">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <section class="exam-head">
+        <h1>{{ exam['exam_name'] }}</h1>
+
+        <div class="tags">
+            <span class="tag">Subject: {{ exam['subject'] }}</span>
+            <span class="tag">Total Marks: {{ exam['total_marks'] }}</span>
+            <span class="tag">{{ questions|length }} Questions</span>
+        </div>
+    </section>
+
+    <h2 class="section">Examination Questions</h2>
+
+    {% if questions %}
+
+        {% for question in questions %}
+
+        <div class="question-card">
+
+            <div class="q-top">
+                <h3>Question {{ loop.index }}</h3>
+
+                <form method="POST"
+                      action="{{ url_for('delete_question', exam_id=exam['id'], question_id=question['id']) }}"
+                      onsubmit="return confirm('Delete Question {{ loop.index }}? Any student answers to it will also be removed.');">
+                    <button type="submit" class="delete-btn">🗑 Delete Question</button>
+                </form>
+            </div>
+
+            <p class="q-text">{{ question['question_text'] }}</p>
+
+            {% set opts = question['options']|from_json %}
+            {% if opts %}
+                <ul class="options">
+                    {% for opt in opts %}
+                        <li>{{ opt }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+
+            <span class="marks">Maximum Marks: {{ question['max_marks'] }}</span>
+
+            <div class="answer">
+                <b>Model Answer:</b>
+                <p>{{ question['correct_answer'] }}</p>
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty">No questions available in this examination.</div>
+
+    {% endif %}
+
+    <div class="danger-zone">
+        <p>
+            <strong>Delete this examination</strong>
+            Permanently removes the exam, all of its questions and every
+            student attempt. This cannot be undone. (Use Archive if you
+            only want to hide it.)
+        </p>
+
+        <form method="POST"
+              action="{{ url_for('delete_exam', exam_id=exam['id']) }}"
+              onsubmit="return confirm('Permanently delete this examination, all its questions and all student attempts? This cannot be undone.');">
+            <button type="submit" class="delete-btn">🗑 Delete Exam</button>
+        </form>
+    </div>
+
+</div>
+</body>
+</html>

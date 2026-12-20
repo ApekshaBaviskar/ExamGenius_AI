@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Attempt Examination | ExamGenius AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F8F7F3;font-family:'DM Sans',Arial,sans-serif;color:#263B30;padding:25px}
+.container{max-width:850px;margin:auto}
+.header,.question{background:white;padding:24px;border-radius:13px;margin-bottom:20px;border:1px solid #E9E7DF}
+h1,h2{font-family:Georgia,serif}
+.question label{display:block;margin:12px 0;cursor:pointer}
+textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;min-height:110px}
+button{background:#55745F;color:white;padding:13px 25px;border:0;border-radius:8px;cursor:pointer;font-size:15px}
+button:hover{background:#263B30}
+.muted{color:#718875}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="header">
+    <h1>{{ exam.exam_name }}</h1>
+    <p>{{ exam.subject }}</p>
+    <p class="muted">Total Marks: {{ exam.total_marks }}</p>
+</div>
+
+<form method="POST" action="{{ url_for('submit_exam', attempt_id=attempt_id) }}"
+      onsubmit="return confirm('Are you sure you want to submit your examination?')">
+
+{% for question in questions %}
+<div class="question">
+    <h3>Question {{ loop.index }}</h3>
+    <p>{{ question.question_text }}</p>
+    <p class="muted">Marks: {{ question.max_marks }}</p>
+
+    {% if question.question_type|lower in ['mcq','multiple choice','multiple_choice'] %}
+        {% set options = question.options|from_json %}
+        {% for option in options %}
+        <label>
+            <input type="radio"
+                   name="answer_{{ question.id }}"
+                   value="{{ option }}">
+            {{ option }}
+        </label>
+        {% endfor %}
+    {% else %}
+        <textarea name="answer_{{ question.id }}"
+                  placeholder="Write your answer here..."></textarea>
+    {% endif %}
+</div>
+{% endfor %}
+
+<button type="submit">Submit Examination</button>
+</form>
+
+</div>
+</body>
+</html>

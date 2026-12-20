@@ -1,0 +1,255 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Result | ExamGenius AI</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #F8F7F3;
+            color: #263B30;
+            padding: 35px 20px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 34px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #718875;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border: 1px solid #E9E7DF;
+            border-radius: 18px;
+            margin-bottom: 22px;
+            box-shadow: 0 8px 25px rgba(38, 59, 48, 0.05);
+        }
+
+        .exam-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            margin-bottom: 8px;
+        }
+
+        .subject {
+            color: #718875;
+            margin-bottom: 20px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 8px 15px;
+            border-radius: 20px;
+            background: #edf3ed;
+            color: #55745F;
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .pending {
+            background: #fff3df;
+            color: #9a6b28;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .stat {
+            background: #F8F7F3;
+            padding: 20px 10px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat h2 {
+            font-size: 25px;
+            color: #55745F;
+            margin-bottom: 5px;
+        }
+
+        .stat p {
+            color: #718875;
+            font-size: 13px;
+        }
+
+        .notice {
+            background: #fff8e9;
+            border-left: 4px solid #A17C60;
+            padding: 16px;
+            border-radius: 8px;
+            line-height: 1.6;
+            margin-top: 20px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            text-decoration: none;
+            padding: 13px 22px;
+            border-radius: 9px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .primary {
+            background: #55745F;
+            color: white;
+        }
+
+        .secondary {
+            background: #edf1eb;
+            color: #263B30;
+        }
+
+        .footer {
+            text-align: center;
+            color: #718875;
+            font-size: 13px;
+            margin-top: 30px;
+        }
+
+        @media(max-width: 600px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 27px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>Examination Result</h1>
+        <p>Your performance summary</p>
+    </div>
+
+    <div class="card">
+
+        <h2 class="exam-name">
+            {{ exam['exam_name'] }}
+        </h2>
+
+        <p class="subject">
+            Subject: {{ exam['subject'] }}
+        </p>
+
+        {% if pending > 0 %}
+            <span class="status pending">
+                Awaiting Teacher Evaluation
+            </span>
+        {% else %}
+            <span class="status">
+                Evaluation Completed
+            </span>
+        {% endif %}
+
+        <div class="stats">
+
+            <div class="stat">
+                <h2>{{ total_questions }}</h2>
+                <p>Total Questions</p>
+            </div>
+
+            <div class="stat">
+                <h2>{{ obtained_marks }}</h2>
+                <p>Marks Obtained So Far</p>
+            </div>
+
+            <div class="stat">
+                <h2>{{ total_marks }}</h2>
+                <p>Total Marks</p>
+            </div>
+
+        </div>
+
+        {% if pending > 0 %}
+            <div class="notice">
+                <strong>Evaluation Pending</strong><br>
+                Your teacher still needs to evaluate {{ pending }}
+                descriptive question(s), worth {{ pending_marks }}
+                marks. Your final percentage will be available after
+                evaluation is completed.
+            </div>
+        {% else %}
+            <div class="notice">
+                <strong>Final Result:</strong>
+                {{ percentage }}%<br>
+                Your examination has been fully evaluated.
+            </div>
+        {% endif %}
+
+        <div class="actions">
+
+            <a href="{{ url_for('marksheet', attempt_id=result['id']) }}"
+               class="btn primary">
+                View Marksheet
+            </a>
+
+            <a href="{{ url_for('student_dashboard') }}"
+               class="btn secondary">
+                Back to Dashboard
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="footer">
+        Smarter Exams. Fairer Evaluation.<br>
+        © 2026 ExamGenius AI
+    </div>
+
+</div>
+
+</body>
+</html>

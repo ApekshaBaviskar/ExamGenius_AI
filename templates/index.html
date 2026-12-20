@@ -1,0 +1,449 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ExamGenius | Smarter Examination Management</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #F8F7F2;
+            color: #26382D;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 8%;
+            background: #F8F7F2;
+            border-bottom: 1px solid #e9e7dd;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            font-weight: 700;
+            color: #3F6048;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #45554A;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .nav-btn {
+            background: #55745C;
+            color: white !important;
+            padding: 12px 23px;
+            border-radius: 6px;
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 55px;
+            padding: 75px 8%;
+        }
+
+        .small-title {
+            color: #A16E4F;
+            font-weight: 700;
+            letter-spacing: 2px;
+            font-size: 12px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(38px, 5vw, 58px);
+            line-height: 1.2;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 span {
+            color: #66836B;
+        }
+
+        .hero p {
+            color: #72796F;
+            line-height: 1.9;
+            font-size: 16px;
+            max-width: 500px;
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 27px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .primary {
+            background: #55745C;
+            color: white;
+        }
+
+        .primary:hover {
+            background: #3F6048;
+            transform: translateY(-2px);
+        }
+
+        .secondary {
+            border: 1px solid #55745C;
+            color: #55745C;
+        }
+
+        .secondary:hover {
+            background: #EAEFE7;
+        }
+
+        .hero-image {
+            position: relative;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 390px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        .image-note {
+            position: absolute;
+            bottom: -20px;
+            left: -25px;
+            background: white;
+            padding: 18px 22px;
+            border-radius: 8px;
+            box-shadow: 0 5px 20px #00000012;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .features-section {
+            padding: 75px 8%;
+            background: #EEEFE7;
+            text-align: center;
+        }
+
+        .section-heading {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .section-description {
+            color: #777D73;
+            margin-bottom: 40px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            text-align: left;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .feature-card img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+        }
+
+        .feature-content {
+            padding: 25px;
+        }
+
+        .feature-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 21px;
+            margin-bottom: 12px;
+        }
+
+        .feature-content p {
+            color: #777D73;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        .about {
+            padding: 75px 8%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .about h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 34px;
+            margin-bottom: 18px;
+        }
+
+        .about p {
+            color: #72796F;
+            line-height: 1.9;
+        }
+
+        footer {
+            background: #26382D;
+            color: #E9EDE7;
+            text-align: center;
+            padding: 28px;
+            font-size: 13px;
+        }
+
+        @media(max-width: 800px) {
+            .hero, .about {
+                grid-template-columns: 1fr;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-image img {
+                height: 280px;
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            nav {
+                padding: 18px 5%;
+            }
+        }
+
+        @media(max-width: 480px) {
+            nav {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+            }
+
+            .hero {
+                padding: 50px 6%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">ExamGenius</div>
+
+    <div class="nav-links">
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="#features">Features</a>
+        <a href="#about">About</a>
+        <a href="{{ url_for('login') }}">Login</a>
+        <a href="{{ url_for('register') }}" class="nav-btn">Get Started</a>
+    </div>
+</nav>
+
+<section class="hero">
+
+    <div>
+        <div class="small-title">
+            SMARTER EXAMINATION MANAGEMENT
+        </div>
+
+        <h1>
+            Making every
+            <span>evaluation</span>
+            meaningful.
+        </h1>
+
+        <p>
+            A smarter way to manage examinations,
+            evaluate student answers and provide
+            meaningful feedback. Helping teachers
+            save time and students achieve more.
+        </p>
+
+        <div class="buttons">
+            <a href="{{ url_for('register') }}" class="btn primary">
+                Get Started →
+            </a>
+
+            <a href="{{ url_for('login') }}" class="btn secondary">
+                Login to Account
+            </a>
+        </div>
+    </div>
+
+    <div class="hero-image">
+
+        <img
+            src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=1000"
+            alt="Teacher and students in a classroom"
+        >
+
+        <div class="image-note">
+            Better learning. Fairer evaluation.
+        </div>
+
+    </div>
+
+</section>
+
+<section class="features-section" id="features">
+
+    <h2 class="section-heading">
+        Everything you need for better evaluation
+    </h2>
+
+    <p class="section-description">
+        Simple tools to make examination management easier.
+    </p>
+
+    <div class="features">
+
+        <div class="feature-card">
+
+            <img
+                src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=700"
+                alt="Examination papers"
+            >
+
+            <div class="feature-content">
+                <h3>Question Management</h3>
+
+                <p>
+                    Organize question papers and marking
+                    schemes in one convenient place.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="feature-card">
+
+            <img
+                src="https://images.unsplash.com/photo-1455390582262-044cdead277a?w=700"
+                alt="Writing and answer evaluation"
+            >
+
+            <div class="feature-content">
+                <h3>Answer Evaluation</h3>
+
+                <p>
+                    Evaluate student responses with
+                    consistent marking criteria and
+                    intelligent assistance.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="feature-card">
+
+            <img
+                src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=700"
+                alt="Performance analytics"
+            >
+
+            <div class="feature-content">
+                <h3>Results & Feedback</h3>
+
+                <p>
+                    Understand student performance
+                    through marks, reports and
+                    constructive feedback.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="about" id="about">
+
+    <img
+        src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=900"
+        alt="Students learning in classroom"
+    >
+
+    <div>
+
+        <div class="small-title">ABOUT EXAMGENIUS</div>
+
+        <h2>
+            Education deserves a better evaluation experience.
+        </h2>
+
+        <p>
+            ExamGenius is designed to simplify the
+            examination process for teachers and students.
+
+            From managing questions to evaluating answers
+            and understanding performance, everything
+            comes together in one platform.
+        </p>
+
+    </div>
+
+</section>
+
+<footer>
+    © 2026 ExamGenius | Making Evaluation Meaningful.
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Teacher Dashboard | ExamGenius AI</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --cream: #F8F7F3;
+            --dark: #263B30;
+            --sage: #718875;
+            --green: #55745F;
+            --brown: #A17C60;
+            --border: #E9E7DF;
+            --white: #FFFFFF;
+            --muted: #788078;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--dark);
+        }
+
+        a { text-decoration: none; }
+
+        header {
+            background: var(--dark);
+            color: white;
+            padding: 18px 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            font-weight: 700;
+        }
+
+        .logo span { color: #B9CBB8; }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            font-size: 14px;
+        }
+
+        .header-right a { color: white; font-size: 14px; }
+
+        .msg-link { position: relative; }
+
+        .msg-count {
+            background: var(--brown);
+            color: white;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 20px;
+            margin-left: 4px;
+        }
+
+        .logout {
+            background: var(--brown);
+            padding: 9px 17px;
+            border-radius: 8px;
+        }
+
+        .container {
+            width: 88%;
+            max-width: 1250px;
+            margin: 35px auto;
+        }
+
+        .flash {
+            background: #F3E9DC;
+            border: 1px solid #E8D8C8;
+            padding: 13px 16px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .welcome {
+            background: linear-gradient(120deg, #263B30, #55745F);
+            color: white;
+            padding: 38px;
+            border-radius: 18px;
+            margin-bottom: 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .welcome h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .welcome p { color: #E2EAE1; line-height: 1.7; max-width: 560px; }
+
+        .welcome .cta {
+            background: white;
+            color: var(--dark);
+            padding: 13px 24px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .welcome .cta:hover { background: #E2EAE1; transform: translateY(-2px); }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 18px;
+            margin-bottom: 35px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 23px;
+            border-radius: 13px;
+            border: 1px solid var(--border);
+        }
+
+        .stat-card h2 { font-size: 30px; color: var(--green); margin-bottom: 5px; }
+        .stat-card p { color: #777; font-size: 14px; }
+
+        h2.section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            margin-bottom: 18px;
+        }
+
+        .actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 18px;
+            margin-bottom: 38px;
+        }
+
+        .action-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 24px;
+            color: var(--dark);
+            transition: 0.3s;
+            display: block;
+            position: relative;
+        }
+
+        .action-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px #263B3014;
+            border-color: var(--sage);
+        }
+
+        .action-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: #EDF3ED;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 23px;
+            margin-bottom: 15px;
+        }
+
+        .action-card h3 { font-size: 17px; margin-bottom: 6px; }
+        .action-card p { color: var(--muted); font-size: 13.5px; line-height: 1.6; }
+
+        .action-card .pill {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            background: var(--brown);
+            color: white;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 20px;
+        }
+
+        .recent {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .recent-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+            padding: 17px 22px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .recent-row:last-child { border-bottom: none; }
+
+        .recent-row strong { display: block; margin-bottom: 3px; }
+        .recent-row small { color: var(--muted); }
+
+        .recent-row a.open {
+            color: var(--green);
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .recent-empty { padding: 35px; text-align: center; color: var(--muted); }
+
+        .footer {
+            text-align: center;
+            padding: 25px 0 35px;
+            color: #9A9E97;
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">ExamGenius <span>AI</span></div>
+
+    <div class="header-right">
+        <span>Teacher Dashboard</span>
+
+        <a href="{{ url_for('messages_page') }}" class="msg-link">
+            💬 Messages
+            {% if unread_messages %}
+                <span class="msg-count">{{ unread_messages }}</span>
+            {% endif %}
+        </a>
+
+        <a href="{{ url_for('logout') }}" class="logout">Logout</a>
+    </div>
+</header>
+
+<main class="container">
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <div class="flash">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <section class="welcome">
+        <div>
+            <h1>Welcome, {{ teacher_name or 'Teacher' }}! 👋</h1>
+            <p>
+                Create examinations, generate questions with AI,
+                evaluate answers and stay in touch with your students.
+            </p>
+        </div>
+
+        <a href="{{ url_for('create_exam') }}" class="cta">+ Create New Exam</a>
+    </section>
+
+    <section class="stats">
+        <div class="stat-card">
+            <h2>{{ stats.active_exams }}</h2>
+            <p>Active Examinations</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>{{ stats.total_questions }}</h2>
+            <p>Total Questions</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>{{ stats.submissions }}</h2>
+            <p>Student Submissions</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>{{ stats.archived_exams }}</h2>
+            <p>Archived Examinations</p>
+        </div>
+    </section>
+
+    <h2 class="section-title">Quick Actions</h2>
+
+    <section class="actions">
+
+        <a class="action-card" href="{{ url_for('create_exam') }}">
+            <div class="action-icon">📝</div>
+            <h3>Create Exam</h3>
+            <p>Build a new examination with your own questions.</p>
+        </a>
+
+        <a class="action-card" href="{{ url_for('view_exams') }}">
+            <div class="action-icon">📚</div>
+            <h3>My Examinations</h3>
+            <p>View, archive or delete exams and individual questions.</p>
+        </a>
+
+        <a class="action-card" href="{{ url_for('generate_questions_page') }}">
+            <div class="action-icon">✨</div>
+            <h3>AI Question Generator</h3>
+            <p>Upload study material and generate questions instantly.</p>
+        </a>
+
+        <a class="action-card" href="{{ url_for('ai_question_bank') }}">
+            <div class="action-icon">🗂️</div>
+            <h3>AI Question Bank</h3>
+            <p>Browse the questions generated for you.</p>
+        </a>
+
+        <a class="action-card" href="{{ url_for('teacher_evaluations') }}">
+            <div class="action-icon">✅</div>
+            <h3>Evaluate Answers</h3>
+            <p>Review student submissions and award marks.</p>
+        </a>
+
+        <a class="action-card" href="{{ url_for('messages_page') }}">
+            {% if unread_messages %}
+                <span class="pill">{{ unread_messages }} new</span>
+            {% endif %}
+            <div class="action-icon">💬</div>
+            <h3>Student Messages</h3>
+            <p>Chat directly with your students.</p>
+        </a>
+
+        <a class="action-card" href="{{ url_for('archived_exams') }}">
+            <div class="action-icon">📁</div>
+            <h3>Archived Exams</h3>
+            <p>Restore or permanently delete archived exams.</p>
+        </a>
+
+    </section>
+
+    <h2 class="section-title">Recent Examinations</h2>
+
+    <section class="recent">
+        {% for exam in recent_exams %}
+            <div class="recent-row">
+                <div>
+                    <strong>{{ exam.exam_name }}</strong>
+                    <small>
+                        {{ exam.subject }} · {{ exam.question_count }} questions
+                        · {{ exam.total_marks }} marks
+                    </small>
+                </div>
+                <a class="open" href="{{ url_for('view_exam', exam_id=exam.id) }}">
+                    Open →
+                </a>
+            </div>
+        {% else %}
+            <div class="recent-empty">
+                You haven't created any examinations yet.
+            </div>
+        {% endfor %}
+    </section>
+
+    <div class="footer">© 2026 ExamGenius AI. All rights reserved.</div>
+
+</main>
+
+</body>
+</html>

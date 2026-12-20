@@ -1,0 +1,389 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Archived Examinations | ExamGenius AI</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #F8F7F3;
+            color: #263B30;
+            min-height: 100vh;
+            padding: 35px 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .top-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 35px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 48px;
+            height: 48px;
+            background: #55745F;
+            color: white;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        .brand-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 23px;
+            font-weight: 700;
+        }
+
+        .brand-tagline {
+            color: #788078;
+            font-size: 12px;
+            margin-top: 2px;
+        }
+
+        .dashboard-btn {
+            text-decoration: none;
+            color: #55745F;
+            font-weight: 700;
+            border: 1px solid #DCE3DA;
+            padding: 11px 18px;
+            border-radius: 9px;
+            transition: 0.3s;
+        }
+
+        .dashboard-btn:hover {
+            background: #55745F;
+            color: white;
+        }
+
+        .page-heading {
+            margin-bottom: 25px;
+        }
+
+        .page-heading h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            margin-bottom: 8px;
+        }
+
+        .page-heading p {
+            color: #788078;
+            font-size: 15px;
+        }
+
+        .flash-message {
+            background: #E8F0E8;
+            color: #365C40;
+            padding: 14px 18px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 4px solid #55745F;
+            font-weight: 600;
+        }
+
+        .back-btn {
+            display: inline-block;
+            background: #55745F;
+            color: white;
+            padding: 12px 19px;
+            border-radius: 9px;
+            text-decoration: none;
+            font-weight: 700;
+            margin-bottom: 25px;
+        }
+
+        .back-btn:hover {
+            background: #263B30;
+        }
+
+        .exam {
+            background: white;
+            padding: 25px;
+            margin-bottom: 18px;
+            border-radius: 14px;
+            border: 1px solid #E9E7DF;
+            box-shadow: 0 4px 15px rgba(38, 59, 48, 0.04);
+        }
+
+        .exam h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 23px;
+            margin-bottom: 15px;
+        }
+
+        .exam-details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .detail-tag {
+            background: #F0F3ED;
+            color: #55745F;
+            padding: 7px 12px;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .archived-tag {
+            background: #F5EEE6;
+            color: #8A6245;
+        }
+
+        .exam-description {
+            color: #788078;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 12px;
+        }
+
+        .created-date {
+            color: #9A9E97;
+            font-size: 12px;
+            margin-bottom: 18px;
+        }
+
+
+        .delete-btn {
+            background: #FBEDEA;
+            color: #A24A3D;
+            padding: 10px 17px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            border: 1px solid #EFD0CA;
+            cursor: pointer;
+            font-family: 'DM Sans', sans-serif;
+            transition: 0.3s;
+        }
+
+        .delete-btn:hover {
+            background: #A24A3D;
+            color: white;
+        }
+
+        .restore-btn {
+            background: #55745F;
+            color: white;
+            padding: 11px 18px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'DM Sans', sans-serif;
+            transition: 0.3s;
+        }
+
+        .restore-btn:hover {
+            background: #263B30;
+        }
+
+        .empty-state {
+            background: white;
+            border: 1px dashed #C8D5C9;
+            border-radius: 14px;
+            padding: 55px 20px;
+            text-align: center;
+        }
+
+        .empty-icon {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .empty-state h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 23px;
+            margin-bottom: 10px;
+        }
+
+        .empty-state p {
+            color: #788078;
+            font-size: 14px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 35px;
+            padding-top: 20px;
+            border-top: 1px solid #E9E7DF;
+            color: #9A9E97;
+            font-size: 12px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 22px 15px;
+            }
+
+            .page-heading h1 {
+                font-size: 29px;
+            }
+
+            .exam {
+                padding: 20px;
+            }
+
+            .top-header {
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="top-header">
+        <div class="brand">
+            <div class="logo">E</div>
+
+            <div>
+                <div class="brand-name">ExamGenius AI</div>
+                <div class="brand-tagline">Smart Learning. Better Results.</div>
+            </div>
+        </div>
+
+        <a href="{{ url_for('dashboard') }}" class="dashboard-btn">
+            ← Dashboard
+        </a>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="flash-message">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="page-heading">
+        <h1>Archived Examinations</h1>
+        <p>View and restore your previously archived examinations.</p>
+    </div>
+
+    <a href="{{ url_for('view_exams') }}" class="back-btn">
+        ← Back to My Examinations
+    </a>
+
+    {% if exams %}
+
+        {% for exam in exams %}
+
+            <div class="exam">
+
+                <h2>{{ exam.exam_name }}</h2>
+
+                <div class="exam-details">
+
+                    <span class="detail-tag">
+                        Subject: {{ exam.subject }}
+                    </span>
+
+                    <span class="detail-tag">
+                        Total Marks: {{ exam.total_marks }}
+                    </span>
+
+                    <span class="detail-tag archived-tag">
+                        📁 Archived
+                    </span>
+
+                </div>
+
+                <p class="exam-description">
+                    {{ exam.description or 'No description provided.' }}
+                </p>
+
+                <p class="created-date">
+                    Created: {{ exam.created_at }}
+                </p>
+
+                <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+
+                <form method="POST"
+                      action="{{ url_for('restore_exam', exam_id=exam.id) }}"
+                      onsubmit="return confirm('Are you sure you want to restore this examination?');">
+
+                    <button type="submit" class="restore-btn">
+                        ↩ Restore Examination
+                    </button>
+
+                </form>
+
+                <form method="POST"
+                      action="{{ url_for('delete_exam', exam_id=exam.id) }}"
+                      onsubmit="return confirm('Permanently delete this examination and everything linked to it? This cannot be undone.');">
+
+                    <input type="hidden" name="from" value="archive">
+
+                    <button type="submit" class="delete-btn">
+                        🗑 Delete Permanently
+                    </button>
+
+                </form>
+
+                </div>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty-state">
+
+            <div class="empty-icon">📂</div>
+
+            <h2>No Archived Examinations</h2>
+
+            <p>
+                You don't have any archived examinations.
+                Archived examinations will appear here.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+    <div class="footer">
+        © 2026 ExamGenius AI. All rights reserved.
+    </div>
+
+</div>
+
+</body>
+</html>

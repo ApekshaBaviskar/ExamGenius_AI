@@ -1,0 +1,1023 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Dashboard | ExamGenius AI</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --cream: #F8F7F3;
+            --dark: #263B30;
+            --sage: #718875;
+            --green: #55745F;
+            --brown: #A17C60;
+            --border: #E9E7DF;
+            --white: #FFFFFF;
+            --muted: #788078;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--dark);
+        }
+
+        header {
+            background: var(--dark);
+            color: white;
+            padding: 18px 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            font-weight: 700;
+        }
+
+        .logo span {
+            color: #B9CBB8;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .header-right a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .logout {
+            background: var(--brown);
+            padding: 9px 17px;
+            border-radius: 8px;
+        }
+
+        .container {
+            width: 88%;
+            max-width: 1250px;
+            margin: 35px auto;
+        }
+
+        .welcome {
+            background: linear-gradient(120deg, #263B30, #55745F);
+            color: white;
+            padding: 38px;
+            border-radius: 18px;
+            margin-bottom: 28px;
+        }
+
+        .welcome h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .welcome p {
+            color: #E2EAE1;
+            line-height: 1.7;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 18px;
+            margin-bottom: 35px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 23px;
+            border-radius: 13px;
+            border: 1px solid var(--border);
+        }
+
+        .stat-card h2 {
+            font-size: 30px;
+            color: var(--green);
+            margin-bottom: 5px;
+        }
+
+        .stat-card p {
+            color: #777;
+            font-size: 14px;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .section-heading h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+        }
+
+        .search-box {
+            padding: 11px 15px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            width: 260px;
+            max-width: 100%;
+            font-family: inherit;
+        }
+
+        .exam-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .exam-card {
+            background: white;
+            padding: 23px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            transition: .2s;
+        }
+
+        .exam-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 22px rgba(38, 59, 48, .08);
+        }
+
+        .exam-card h3 {
+            font-size: 19px;
+            margin-bottom: 10px;
+        }
+
+        .subject {
+            display: inline-block;
+            background: #EAF0E9;
+            color: var(--green);
+            padding: 5px 11px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-bottom: 13px;
+        }
+
+        .exam-card p {
+            font-size: 14px;
+            color: #777;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .exam-info {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+            font-size: 13px;
+            color: #777;
+            margin: 15px 0;
+        }
+
+        .attempt-btn {
+            display: block;
+            text-align: center;
+            background: var(--green);
+            color: white;
+            text-decoration: none;
+            padding: 11px;
+            border-radius: 9px;
+            font-weight: 600;
+            margin-top: 15px;
+        }
+
+        .attempt-btn:hover {
+            background: var(--dark);
+        }
+
+        .empty-state {
+            background: white;
+            text-align: center;
+            padding: 45px 20px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            color: #777;
+            grid-column: 1 / -1;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #888;
+            font-size: 13px;
+            margin-top: 50px;
+        }
+
+        /* =====================================
+           AI STUDY ASSISTANT
+        ===================================== */
+
+        #ai-toggle {
+            position: fixed;
+            right: 25px;
+            bottom: 25px;
+            width: 65px;
+            height: 65px;
+            border: none;
+            border-radius: 50%;
+            background: var(--green);
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+            z-index: 9999;
+            box-shadow: 0 5px 20px rgba(0,0,0,.2);
+            transition: .2s;
+        }
+
+        #ai-toggle:hover {
+            background: var(--dark);
+            transform: scale(1.05);
+        }
+
+        #ai-chat {
+            display: none;
+            position: fixed;
+            right: 25px;
+            bottom: 105px;
+            width: 370px;
+            max-width: calc(100vw - 30px);
+            height: 510px;
+            max-height: 75vh;
+            background: var(--cream);
+            border-radius: 17px;
+            box-shadow: 0 8px 35px rgba(0,0,0,.2);
+            z-index: 9999;
+            overflow: hidden;
+            flex-direction: column;
+            border: 1px solid var(--border);
+        }
+
+        #ai-chat.active {
+            display: flex;
+        }
+
+        #ai-header {
+            background: var(--dark);
+            color: white;
+            padding: 17px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        #ai-header strong {
+            font-size: 16px;
+        }
+
+        #ai-header small {
+            color: #D8E2D8;
+        }
+
+        #ai-close {
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 25px;
+            cursor: pointer;
+        }
+
+        #ai-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 15px;
+        }
+
+        .ai-message {
+            padding: 11px 13px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            max-width: 90%;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            line-height: 1.5;
+            font-size: 14px;
+        }
+
+        .ai-bot {
+            background: white;
+            color: var(--dark);
+            border: 1px solid var(--border);
+        }
+
+        .ai-user {
+            background: var(--green);
+            color: white;
+            margin-left: auto;
+        }
+
+        .ai-error {
+            background: #FCE9E7;
+            color: #9B3028;
+            border: 1px solid #F1C8C3;
+        }
+
+        #ai-status {
+            font-size: 11px;
+            color: var(--sage);
+            padding: 0 15px 7px;
+            min-height: 22px;
+        }
+
+        #ai-input-area {
+            display: flex;
+            gap: 7px;
+            padding: 12px;
+            background: white;
+            border-top: 1px solid var(--border);
+        }
+
+        #ai-question {
+            flex: 1;
+            min-width: 0;
+            padding: 11px;
+            border: 1px solid #ddd;
+            border-radius: 9px;
+            outline: none;
+            font-family: inherit;
+        }
+
+        #ai-question:focus {
+            border-color: var(--sage);
+        }
+
+        #ai-input-area button {
+            border: none;
+            border-radius: 9px;
+            padding: 10px 12px;
+            background: var(--green);
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        #ai-input-area button:hover {
+            background: var(--dark);
+        }
+
+        #ai-input-area button:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+
+        #ai-mic.listening {
+            background: var(--brown);
+            animation: micPulse 1s infinite;
+        }
+
+        @keyframes micPulse {
+            50% {
+                box-shadow: 0 0 0 5px rgba(161,124,96,.2);
+            }
+        }
+
+        @media(max-width: 600px) {
+            .container {
+                width: 92%;
+            }
+
+            .welcome {
+                padding: 25px;
+            }
+
+            .welcome h1 {
+                font-size: 25px;
+            }
+
+            .search-box {
+                width: 100%;
+            }
+
+            #ai-chat {
+                right: 15px;
+                bottom: 95px;
+                width: calc(100vw - 30px);
+                height: 70vh;
+            }
+
+            #ai-toggle {
+                right: 18px;
+                bottom: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">ExamGenius <span>AI</span></div>
+
+    <div class="header-right">
+        <span>Student Dashboard</span>
+        <a href="{{ url_for('messages_page') }}">
+            💬 Messages{% if unread_messages %}
+            <span style="background:#A17C60;color:white;font-size:11px;font-weight:700;padding:2px 7px;border-radius:20px;margin-left:4px;">{{ unread_messages }}</span>{% endif %}
+        </a>
+        <a href="{{ url_for('logout') }}" class="logout">Logout</a>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="welcome">
+        <h1>Welcome, {{ student_name or 'Student' }}! 👋</h1>
+        <p>
+            Welcome to your learning dashboard.
+            Explore your examinations, test your knowledge
+            and improve your performance with ExamGenius AI.
+        </p>
+    </section>
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <h2>{{ total_exams }}</h2>
+            <p>Available Examinations</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>AI</h2>
+            <p>Your Personal Study Assistant</p>
+        </div>
+
+    </section>
+
+    <section>
+
+        <div class="section-heading">
+            <h2>Available Examinations</h2>
+
+            <input
+                type="text"
+                id="examSearch"
+                class="search-box"
+                placeholder="Search examinations..."
+            >
+        </div>
+
+        <div class="exam-grid" id="examGrid">
+
+            {% for exam in exams %}
+
+            <article class="exam-card">
+
+                <span class="subject">
+                    {{ exam.subject or 'General' }}
+                </span>
+
+                <h3>{{ exam.exam_name }}</h3>
+
+                <p>
+                    {{ exam.description or 'No description provided.' }}
+                </p>
+
+                <div class="exam-info">
+                    <span>📚 {{ exam.question_count }} Questions</span>
+                    <span>🏆 {{ exam.total_marks }} Marks</span>
+                </div>
+
+                <p>
+                    Teacher: {{ exam.teacher_name or 'Not available' }}
+                </p>
+
+                <a
+                    href="{{ url_for('attempt_exam', exam_id=exam.id) }}"
+                    class="attempt-btn"
+                >
+                    Attempt Examination →
+                </a>
+
+            </article>
+
+            {% else %}
+
+            <div class="empty-state">
+                <h3>No examinations available yet.</h3>
+                <p>Check again later for examinations created by your teachers.</p>
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        <p
+            id="noSearchResults"
+            class="empty-state"
+            style="display:none; margin-top:20px;"
+        >
+            No matching examinations found.
+        </p>
+
+    </section>
+
+</main>
+
+<footer>
+    Smarter Exams. Fairer Evaluation.<br>
+    © 2026 ExamGenius AI
+</footer>
+
+
+<!-- =====================================
+     FLOATING AI ASSISTANT BUTTON
+===================================== -->
+
+<button
+    id="ai-toggle"
+    type="button"
+    title="Open AI Study Assistant"
+    aria-label="Open AI Study Assistant"
+>
+    🤖
+</button>
+
+
+<!-- =====================================
+     AI CHAT WINDOW
+===================================== -->
+
+<div id="ai-chat">
+
+    <div id="ai-header">
+        <div>
+            <strong>ExamGenius AI</strong><br>
+            <small>Your Personal Study Assistant</small>
+        </div>
+
+        <button id="ai-close" type="button" aria-label="Close chat">
+            ×
+        </button>
+    </div>
+
+    <div id="ai-messages">
+
+        <div class="ai-message ai-bot">
+            Hello, {{ student_name or 'Student' }}! 👋
+
+            Welcome to your AI Study Assistant.
+
+            You can ask me to:
+            • Explain academic topics
+            • Help you prepare for examinations
+            • Explain difficult questions
+            • Give step-by-step answers
+            • Help you understand your dashboard
+
+            You can type your question or use the microphone.
+        </div>
+
+    </div>
+
+    <div id="ai-status" aria-live="polite">
+        Ready to help you learn.
+    </div>
+
+    <div id="ai-input-area">
+
+        <button
+            id="ai-mic"
+            type="button"
+            title="Speak your question"
+            aria-label="Speak your question"
+        >
+            🎤
+        </button>
+
+        <input
+            type="text"
+            id="ai-question"
+            placeholder="Ask your question..."
+            maxlength="3000"
+            autocomplete="off"
+        >
+
+        <button
+            id="ai-send"
+            type="button"
+            title="Send question"
+            aria-label="Send question"
+        >
+            ➤
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* =========================================
+   EXAM SEARCH
+========================================= */
+
+const examSearch = document.getElementById("examSearch");
+
+examSearch.addEventListener("input", function () {
+
+    const searchValue = this.value.toLowerCase();
+
+    const cards = document.querySelectorAll(".exam-card");
+
+    let visibleCount = 0;
+
+    cards.forEach(function (card) {
+
+        const text = card.textContent.toLowerCase();
+        const matches = text.includes(searchValue);
+
+        card.style.display = matches ? "" : "none";
+
+        if (matches) {
+            visibleCount++;
+        }
+
+    });
+
+    document.getElementById("noSearchResults").style.display =
+        visibleCount === 0 && cards.length > 0 ? "block" : "none";
+
+});
+
+
+/* =========================================
+   EXAMGENIUS AI STUDY ASSISTANT
+========================================= */
+
+(function () {
+
+    const toggle = document.getElementById("ai-toggle");
+    const chat = document.getElementById("ai-chat");
+    const close = document.getElementById("ai-close");
+    const send = document.getElementById("ai-send");
+    const mic = document.getElementById("ai-mic");
+    const input = document.getElementById("ai-question");
+    const messages = document.getElementById("ai-messages");
+    const status = document.getElementById("ai-status");
+
+    let chatHistory = [];
+    let isSending = false;
+    let recognition = null;
+    let voiceEnabled = true;
+    let isListening = false;
+
+
+    /* OPEN AND CLOSE CHAT */
+
+    toggle.addEventListener("click", function () {
+
+        chat.classList.add("active");
+        input.focus();
+
+    });
+
+    close.addEventListener("click", function () {
+
+        chat.classList.remove("active");
+
+        if (recognition && isListening) {
+            recognition.stop();
+        }
+
+        if ("speechSynthesis" in window) {
+            window.speechSynthesis.cancel();
+        }
+
+    });
+
+
+    /* ADD CHAT MESSAGE */
+
+    function addMessage(messageText, sender, extraClass = "") {
+
+        const message = document.createElement("div");
+
+        message.className =
+            "ai-message " +
+            (sender === "user" ? "ai-user" : "ai-bot") +
+            (extraClass ? " " + extraClass : "");
+
+        // textContent prevents HTML/script injection.
+        message.textContent = messageText;
+
+        messages.appendChild(message);
+
+        messages.scrollTop = messages.scrollHeight;
+
+    }
+
+
+    /* TEXT TO SPEECH */
+
+    function speakAnswer(answer) {
+
+        if (!voiceEnabled || !("speechSynthesis" in window)) {
+            return;
+        }
+
+        window.speechSynthesis.cancel();
+
+        const speech = new SpeechSynthesisUtterance(answer);
+
+        speech.lang = "en-IN";
+        speech.rate = 1;
+        speech.pitch = 1;
+
+        window.speechSynthesis.speak(speech);
+
+    }
+
+
+    /* SEND QUESTION TO FLASK / GEMINI */
+
+    async function sendQuestion() {
+
+        const question = input.value.trim();
+
+        if (!question || isSending) {
+            return;
+        }
+
+        if (question.length > 3000) {
+            status.textContent = "Question cannot exceed 3000 characters.";
+            return;
+        }
+
+        addMessage(question, "user");
+
+        input.value = "";
+
+        isSending = true;
+        send.disabled = true;
+        status.textContent = "ExamGenius AI is thinking...";
+
+        try {
+
+            const response = await fetch(
+                "{{ url_for('student_ask_ai') }}",
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+
+                        // These names must match app.py.
+                        message: question,
+                        chat_history: chatHistory.slice(-10)
+
+                    })
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+
+                throw new Error(
+                    data.error || "Unable to get an answer from AI."
+                );
+
+            }
+
+            if (!data.answer) {
+                throw new Error("AI returned an empty answer.");
+            }
+
+            addMessage(data.answer, "bot");
+
+            // Save conversation for follow-up questions.
+            chatHistory.push({
+                role: "user",
+                content: question
+            });
+
+            chatHistory.push({
+                role: "assistant",
+                content: data.answer
+            });
+
+            // Keep recent conversation only.
+            chatHistory = chatHistory.slice(-10);
+
+            status.textContent = "Answer ready.";
+
+            speakAnswer(data.answer);
+
+        } catch (error) {
+
+            console.error("AI Assistant Error:", error);
+
+            addMessage(
+                error.message || "Something went wrong. Please try again.",
+                "bot",
+                "ai-error"
+            );
+
+            status.textContent = "Please try again.";
+
+        } finally {
+
+            isSending = false;
+            send.disabled = false;
+            input.focus();
+
+        }
+
+    }
+
+
+    /* SEND BUTTON */
+
+    send.addEventListener("click", sendQuestion);
+
+
+    /* ENTER KEY */
+
+    input.addEventListener("keydown", function (event) {
+
+        if (event.key === "Enter") {
+            event.preventDefault();
+            sendQuestion();
+        }
+
+    });
+
+
+    /* =====================================
+       MICROPHONE / SPEECH RECOGNITION
+    ===================================== */
+
+    const SpeechRecognition =
+        window.SpeechRecognition ||
+        window.webkitSpeechRecognition;
+
+    if (SpeechRecognition) {
+
+        recognition = new SpeechRecognition();
+
+        recognition.lang = "en-IN";
+        recognition.continuous = false;
+        recognition.interimResults = true;
+        recognition.maxAlternatives = 1;
+
+        recognition.onstart = function () {
+
+            isListening = true;
+
+            mic.classList.add("listening");
+
+            status.textContent = "Listening... Speak now.";
+
+        };
+
+
+        recognition.onresult = function (event) {
+
+            let transcript = "";
+
+            for (
+                let i = event.resultIndex;
+                i < event.results.length;
+                i++
+            ) {
+
+                transcript += event.results[i][0].transcript;
+
+            }
+
+            input.value = transcript.trim();
+
+            status.textContent = "Voice captured. Press send.";
+
+        };
+
+
+        recognition.onerror = function (event) {
+
+            console.error("Speech recognition error:", event.error);
+
+            if (event.error === "not-allowed") {
+
+                status.textContent =
+                    "Microphone permission denied. Allow microphone access.";
+
+            } else if (event.error === "no-speech") {
+
+                status.textContent =
+                    "No speech detected. Please try again.";
+
+            } else {
+
+                status.textContent =
+                    "Microphone error. Please try again.";
+
+            }
+
+        };
+
+
+        recognition.onend = function () {
+
+            isListening = false;
+
+            mic.classList.remove("listening");
+
+        };
+
+
+        mic.addEventListener("click", function () {
+
+            if (isListening) {
+
+                recognition.stop();
+                return;
+
+            }
+
+            try {
+
+                recognition.start();
+
+            } catch (error) {
+
+                console.error(error);
+
+                status.textContent =
+                    "Unable to start microphone. Please try again.";
+
+            }
+
+        });
+
+    } else {
+
+        mic.disabled = true;
+
+        mic.title =
+            "Speech recognition is not supported in this browser.";
+
+        status.textContent =
+            "Voice input is not supported in this browser. You can still type questions.";
+
+    }
+
+
+    /* =====================================
+       VOICE OUTPUT CONTROL
+    ===================================== */
+
+    // Double-click the AI header to turn spoken answers on/off.
+    const aiHeader = document.getElementById("ai-header");
+
+    aiHeader.addEventListener("dblclick", function () {
+
+        voiceEnabled = !voiceEnabled;
+
+        if (!voiceEnabled && "speechSynthesis" in window) {
+            window.speechSynthesis.cancel();
+        }
+
+        status.textContent = voiceEnabled
+            ? "Voice answers enabled."
+            : "Voice answers disabled.";
+
+    });
+
+})();
+
+</script>
+
+</body>
+</html>

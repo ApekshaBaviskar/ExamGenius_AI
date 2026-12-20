@@ -1,0 +1,7 @@
+Flask
+Werkzeug
+pypdf
+python-pptx
+python-dotenv
+requests
+google-genai

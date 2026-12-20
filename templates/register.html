@@ -1,0 +1,375 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register | ExamGenius</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #F8F7F2;
+            color: #26382D;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            max-width: 1000px;
+            width: 100%;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 50px #26382D12;
+            min-height: 650px;
+        }
+
+        .image-side {
+            position: relative;
+            min-height: 650px;
+        }
+
+        .image-side img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            inset: 0;
+        }
+
+        .image-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                to top,
+                rgba(25,45,30,0.85),
+                rgba(25,45,30,0.08)
+            );
+        }
+
+        .image-text {
+            position: absolute;
+            bottom: 45px;
+            left: 35px;
+            right: 35px;
+            color: white;
+        }
+
+        .image-text h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .image-text p {
+            line-height: 1.8;
+            font-size: 14px;
+            color: #edf2eb;
+        }
+
+        .form-side {
+            padding: 45px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            color: #55745C;
+            font-size: 25px;
+            font-weight: 700;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #858A80;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #dedfd8;
+            border-radius: 7px;
+            margin-bottom: 17px;
+            font-size: 14px;
+            background: white;
+            outline: none;
+        }
+
+        input:focus, select:focus {
+            border-color: #55745C;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: #55745C;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #3F6048;
+        }
+
+        .bottom-text {
+            text-align: center;
+            margin-top: 22px;
+            color: #777D73;
+            font-size: 14px;
+        }
+
+        a {
+            color: #55745C;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .back {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 13px;
+        }
+
+        .message {
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 7px;
+            background: #f9e9e6;
+            color: #9b4439;
+            font-size: 13px;
+        }
+
+
+        .role-label { margin-bottom: 10px; }
+
+        .role-picker {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .role-picker > div { position: relative; }
+
+        .role-picker input {
+            position: absolute;
+            opacity: 0;
+            width: 0;
+            height: 0;
+            margin: 0;
+        }
+
+        .role-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            padding: 16px 10px;
+            border: 1.5px solid #dedfd8;
+            border-radius: 10px;
+            background: #FBFBF8;
+            cursor: pointer;
+            text-align: center;
+            transition: 0.25s;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 0;
+        }
+
+        .role-card .role-icon { font-size: 28px; }
+
+        .role-card small {
+            font-weight: 400;
+            font-size: 11.5px;
+            color: #858A80;
+        }
+
+        .role-card:hover {
+            border-color: #55745C;
+            transform: translateY(-2px);
+        }
+
+        .role-picker input:checked + .role-card {
+            border-color: #55745C;
+            background: #EDF3ED;
+            box-shadow: 0 6px 18px #55745C25;
+        }
+
+        .role-picker input:focus-visible + .role-card {
+            outline: 2px solid #55745C;
+            outline-offset: 2px;
+        }
+
+        @media(max-width: 750px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            .image-side {
+                min-height: 230px;
+            }
+
+            .form-side {
+                padding: 35px 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="image-side">
+
+        <img
+            src="https://images.unsplash.com/photo-1529390079861-591de354faf5?w=900"
+            alt="Students studying together"
+        >
+
+        <div class="image-overlay"></div>
+
+        <div class="image-text">
+            <h2>Start your learning journey with us.</h2>
+
+            <p>
+                Join ExamGenius to experience
+                organized examinations, fair evaluation
+                and meaningful academic progress.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="form-side">
+
+        <div class="logo">ExamGenius.</div>
+
+        <h1>Create Account</h1>
+
+        <p class="subtitle">
+            Enter your details to get started.
+        </p>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <div class="message">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('register') }}">
+
+            <label>Full Name</label>
+
+            <input
+                type="text"
+                name="name"
+                placeholder="Enter your full name"
+                required
+            >
+
+            <label>Email Address</label>
+
+            <input
+                type="email"
+                name="email"
+                placeholder="Enter your email"
+                required
+            >
+
+            <label>Password</label>
+
+            <input
+                type="password"
+                name="password"
+                placeholder="Create a password"
+                minlength="8"
+                required
+            >
+
+            <label class="role-label">Select Your Role</label>
+
+            <div class="role-picker">
+
+                <div>
+                    <input type="radio" id="role-student" name="role"
+                           value="student" required >
+                    <label class="role-card" for="role-student">
+                        <span class="role-icon">🎓</span>
+                        Student
+                        <small>Attempt exams & learn</small>
+                    </label>
+                </div>
+
+                <div>
+                    <input type="radio" id="role-teacher" name="role"
+                           value="teacher" required>
+                    <label class="role-card" for="role-teacher">
+                        <span class="role-icon">👩‍🏫</span>
+                        Teacher
+                        <small>Create & evaluate exams</small>
+                    </label>
+                </div>
+
+            </div>
+
+            <button type="submit">
+                Create My Account →
+            </button>
+
+        </form>
+
+        <div class="bottom-text">
+            Already have an account?
+            <a href="{{ url_for('login') }}">Sign In</a>
+        </div>
+
+        <div class="back">
+            <a href="{{ url_for('home') }}">← Back to Home</a>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

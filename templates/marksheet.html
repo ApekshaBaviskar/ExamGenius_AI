@@ -1,0 +1,131 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Marksheet | ExamGenius AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F8F7F3;color:#263B30;font-family:'DM Sans',Arial,sans-serif;padding:25px}
+.container{max-width:900px;margin:auto}
+.card{background:white;padding:28px;border:1px solid #E9E7DF;border-radius:14px;margin-bottom:20px}
+h1,h2{font-family:Georgia,serif}
+.subtitle{color:#718875}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px}
+.stat{background:#F8F7F3;padding:18px;border-radius:10px}
+.stat strong{display:block;font-size:24px;margin-top:8px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:13px;border-bottom:1px solid #E9E7DF}
+th{background:#F8F7F3}
+.status{color:#55745F;font-weight:bold}
+.pending{color:#A17C60;font-weight:bold}
+.feedback{background:#F8F7F3;padding:15px;border-radius:9px;margin-top:12px}
+button{background:#55745F;color:white;padding:12px 20px;border:0;border-radius:8px;cursor:pointer}
+@media(max-width:600px){body{padding:10px}.card{padding:16px}table{font-size:13px}}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="card">
+    <h1>ExamGenius AI</h1>
+    <h2>Student Marksheet</h2>
+    <p class="subtitle">{{ exam_title }}</p>
+    <p><strong>Student:</strong> {{ student_name }}</p>
+    <p><strong>Email:</strong> {{ student_email }}</p>
+    <p><strong>Subject:</strong> {{ subject }}</p>
+</div>
+
+<div class="card">
+    <h2>Marks Summary</h2>
+    <div class="stats">
+        <div class="stat">
+            MCQ Marks
+            <strong>{{ mcq_marks }} / {{ mcq_max_marks }}</strong>
+        </div>
+        <div class="stat">
+            Descriptive Marks
+            <strong>{{ descriptive_marks }} / {{ descriptive_max_marks }}</strong>
+        </div>
+        <div class="stat">
+            Obtained Marks
+            <strong>{{ obtained_marks }} / {{ total_max_marks }}</strong>
+        </div>
+        <div class="stat">
+            Percentage
+            <strong>{{ percentage }}%</strong>
+        </div>
+    </div>
+
+    <p><strong>Evaluation:</strong>
+        <span class="{{ 'pending' if pending else 'status' }}">
+            {{ evaluation_status }}
+        </span>
+    </p>
+
+    <p><strong>Result Status:</strong> {{ result_status }}</p>
+
+    {% if pending > 0 %}
+        <p class="pending">
+            {{ pending }} descriptive answer(s) are awaiting teacher evaluation.
+            Pending maximum marks: {{ pending_marks }}.
+        </p>
+    {% endif %}
+</div>
+
+<div class="card">
+    <h2>Answer Details</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Question</th>
+                <th>Marks</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for answer in answers %}
+            <tr>
+                <td>{{ answer.question_text }}</td>
+                <td>
+                    {% if answer.evaluation_status == 'evaluated' %}
+                        {{ answer.awarded_marks }} / {{ answer.max_marks }}
+                    {% else %}
+                        Pending / {{ answer.max_marks }}
+                    {% endif %}
+                </td>
+                <td>
+                    {% if answer.evaluation_status == 'evaluated' %}
+                        <span class="status">Evaluated</span>
+                    {% else %}
+                        <span class="pending">Pending</span>
+                    {% endif %}
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="card">
+    <h2>Teacher Feedback</h2>
+
+    {% for item in teacher_feedback %}
+        <div class="feedback">
+            <strong>{{ item.question }}</strong>
+            <p>{{ item.feedback }}</p>
+        </div>
+    {% else %}
+        <p class="subtitle">No teacher feedback available yet.</p>
+    {% endfor %}
+</div>
+
+<button onclick="window.print()">Print Marksheet</button>
+<a href="{{ url_for('student_dashboard') }}" style="margin-left:15px;color:#55745F">Back to Dashboard</a>
+
+</div>
+</body>
+</html>
